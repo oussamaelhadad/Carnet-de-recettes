@@ -65,6 +65,17 @@ export async function removeRecipe (id){
     }
 }
 
+export async function modifierRecipe(id, donnees) {
+    try {
+        const response = await api.put(`/recipes/${id}`, donnees);
+        return response.data;
+    }
+    catch (error) {
+        gererErreur(error);
+    }
+}
+
+
 
 function gererErreur(error) {
 
